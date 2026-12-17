@@ -11,8 +11,8 @@ function setLanguage(lang){
   });
   langBtn.textContent = lang === "si" ? "English" : "සිංහල";
   document.title = lang === "si"
-    ? "ශ්‍රී සුධර්ම දහම් පාසල | මාවතගම"
-    : "Sri Sudharma Dhamma School | Mawathagama";
+    ? "ශ්‍රී සුචරිත දහම් පාසල | මාවත්ගම"
+    : "Sri Sucharitha Dhamma School | Mawathagama";
   localStorage.setItem("dhammaLang", lang);
 }
 langBtn.addEventListener("click",()=>setLanguage(currentLang === "si" ? "en" : "si"));
