@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="si">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ශ්‍රී සුචරිත දහම්පාසල | Sri Sucharitha Dhamma School</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+
+    <style>
+
+        /* =====================================================
+           TEMPLE VIDEO SECTION
+        ===================================================== */
+
+        .temple-video-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .temple-video-wrapper {
+            position: relative;
+            max-width: 1100px;
+            margin: 45px auto 0;
+            height: 580px;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #111;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.20);
+        }
+
+        .temple-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(0,0,0,0.10),
+                    rgba(0,0,0,0.50)
+                );
+            pointer-events: none;
+        }
+
+        .video-play-button {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-left: 5px;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.35s ease;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        }
+
+        .video-play-button:hover {
+            transform: scale(1.12);
+            background: rgba(255,255,255,0.28);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+        }
+
+        .video-play-button.playing {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        .video-caption {
+            position: absolute;
+            left: 35px;
+            bottom: 30px;
+            color: white;
+            z-index: 2;
+            text-shadow: 0 3px 15px rgba(0,0,0,0.6);
+        }
+
+        .video-caption h3 {
+            margin: 0 0 5px;
+            font-size: 26px;
+        }
+
+        .video-caption p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+
+        /* =====================================================
+           VIDEO ANIMATION
+        ===================================================== */
+
+        .temple-video-wrapper {
+            animation: videoReveal 1s ease both;
+        }
+
+        @keyframes videoReveal {
+
+            from {
+                opacity: 0;
+                transform: translateY(45px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+
+        /* =====================================================
+           TEMPLE HISTORY TIMELINE
+        ===================================================== */
+
+        .temple-history {
+            max-width: 1050px;
+            margin: 55px auto 0;
+            position: relative;
+        }
+
+        .temple-history::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(120, 90, 40, 0.45),
+                rgba(120, 90, 40, 0.45),
+                transparent
+            );
+            transform: translateX(-50%);
+        }
+
+        .history-item {
+            width: 50%;
+            padding: 0 45px 55px;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .history-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .history-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .history-dot {
+            position: absolute;
+            top: 5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: white;
+            border: 5px solid #a67c32;
+            box-shadow: 0 0 0 6px rgba(166,124,50,0.12);
+            z-index: 2;
+        }
+
+        .history-item:nth-child(odd) .history-dot {
+            right: -11px;
+        }
+
+        .history-item:nth-child(even) .history-dot {
+            left: -11px;
+        }
+
+        .history-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.35s ease;
+        }
+
+        .history-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.13);
+        }
+
+        .history-year {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 30px;
+            background: rgba(166,124,50,0.12);
+            color: #8b6729;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .history-card h3 {
+            margin: 0 0 10px;
+            font-size: 21px;
+        }
+
+        .history-card p {
+            margin: 0;
+            line-height: 1.8;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .history-icon {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+
+        /* =====================================================
+           GALLERY
+        ===================================================== */
+
+        .temple-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 18px;
+            cursor: pointer;
+            background: #eee;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+
+            animation: galleryFadeUp 0.7s ease both;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            background: linear-gradient(
+                to top,
+                rgba(0,0,0,0.75),
+                rgba(0,0,0,0.05)
+            );
+            color: white;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            margin: 0 0 5px;
+            font-size: 20px;
+        }
+
+        .gallery-overlay span {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .gallery-view-icon {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.92);
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-view-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .gallery-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .gallery-item:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .gallery-item:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .gallery-item:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .gallery-item:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes galleryFadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =====================================================
+           LIGHTBOX
+        ===================================================== */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition:
+                opacity 0.35s ease,
+                visibility 0.35s ease;
+            padding: 30px;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            max-width: 1100px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.85);
+            transition: transform 0.35s ease;
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 12px;
+            object-fit: contain;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 25px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-prev {
+            left: 25px;
+        }
+
+        .lightbox-next {
+            right: 25px;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .temple-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .temple-video-wrapper {
+                height: 450px;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .temple-history::before {
+                left: 20px;
+            }
+
+            .history-item,
+            .history-item:nth-child(even) {
+                width: 100%;
+                left: 0;
+                padding-left: 60px;
+                padding-right: 10px;
+                text-align: left;
+            }
+
+            .history-item:nth-child(odd) .history-dot,
+            .history-item:nth-child(even) .history-dot {
+                left: 9px;
+                right: auto;
+            }
+
+            .temple-video-wrapper {
+                height: 350px;
+                border-radius: 20px;
+            }
+
+            .video-play-button {
+                width: 70px;
+                height: 70px;
+                font-size: 27px;
+            }
+
+            .video-caption {
+                left: 20px;
+                bottom: 20px;
+            }
+
+            .video-caption h3 {
+                font-size: 20px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .temple-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+
+            .gallery-overlay {
+                opacity: 1;
+            }
+
+            .gallery-view-icon {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            .lightbox {
+                padding: 15px;
+            }
+
+            .lightbox-content {
+                width: 95%;
+            }
+
+            .lightbox-image {
+                max-height: 65vh;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+  <!-- =========================================
+     PREMIUM LOADING SCREEN
+========================================= -->
+
+<div id="loader">
+
+    <!-- Floating Particles -->
+    <div class="particles">
+        <span>🪷🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+    </div>
+
+    <!-- Floating Lotus Petals -->
+    <div class="lotus-petals">
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+        <span>🪷</span>
+    </div>
+
+    <div class="loader-content">
+
+        <div class="logo-glow">
+            <img src="assets/logo.jpg"
+                 alt="Sri Sucharitha Dhamma School"
+                 class="loader-logo">
+        </div>
+
+        <div class="loader-spinner"></div>
+        <h2>ශ්‍රී සුචරිත දහම්පාසල</h2>
+        <p>Sri Sucharitha Dhamma School</p>
+        <div class="loading-text">
+            <span>Loading</span>
+            <span class="dots">....</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ===================================================== -->
+
+    <header class="header">
+
+        <nav class="nav container">
+
+            <a class="brand" href="index.html">
+
+                <img src="assets/logo.jpg"
+                     alt="Sri Sucharitha Dhamma School">
+
+                <div>
+
+                    <strong
+                        data-si="ශ්‍රී සුචරිත දහම්පාසල"
+                        data-en="Sri Sucharitha Dhamma School">
+                        ශ්‍රී සුචරිත දහම්පාසල
+                    </strong>
+
+                    <span
+                        data-si="මාවතගම"
+                        data-en="Mawathgama">
+                        මාවතගම
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <button class="menu-btn"
+                    aria-label="Open Navigation Menu">
+                ☰
+            </button>
+
+
+            <div class="nav-links">
+
+                <a href="index.html"
+                   data-si="මුල් පිටුව"
+                   data-en="Home">
+                    මුල් පිටුව
+                </a>
+
+                <a href="index.html#about"
+                   data-si="අප ගැන"
+                   data-en="About Us">
+                    අප ගැන
+                </a>
+
+                <a href="temple.html"
+                   class="active"
+                   data-si="විහාරස්ථානය"
+                   data-en="Temple">
+                    විහාරස්ථානය
+                </a>
+
+                <a href="index.html#classes"
+                   data-si="පන්ති"
+                   data-en="Classes">
+                    පන්ති
+                </a>
+
+                <a href="index.html#teachers"
+                   data-si="ගුරු මණ්ඩලය"
+                   data-en="Teachers">
+                    ගුරු මණ්ඩලය
+                </a>
+
+                <a href="index.html#events"
+                   data-si="වැඩසටහන්"
+                   data-en="Events">
+                    වැඩසටහන්
+                </a>
+
+                <a href="index.html#gallery"
+                   data-si="ගැලරිය"
+                   data-en="Gallery">
+                    ගැලරිය
+                </a>
+
+                <a href="index.html#contact"
+                   data-si="සම්බන්ධ වන්න"
+                   data-en="Contact">
+                    සම්බන්ධ වන්න
+                </a>
+
+                <button class="lang-btn" id="langBtn">
+                    English
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+
+    <section class="hero temple-hero"
+             style="min-height:430px;">
+
+        <div class="hero-content container">
+
+            <span class="eyebrow"
+                  data-si="විහාරස්ථානය"
+                  data-en="Temple">
+                විහාරස්ථානය
+            </span>
+
+            <h1
+                data-si="ශ්‍රී සුධර්ම විහාරස්ථානය"
+                data-en="Sri Sudharma Temple">
+                ශ්‍රී සුධර්ම විහාරස්ථානය
+            </h1>
+
+            <p
+                data-si="ධර්මය, සාමය සහ සමාජ සේවය සඳහා කැප වූ පුණ්‍ය භූමියක්."
+                data-en="A sacred place dedicated to Dhamma, peace and community service.">
+                ධර්මය, සාමය සහ සමාජ සේවය සඳහා කැප වූ පුණ්‍ය භූමියක්.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ABOUT TEMPLE
+    ===================================================== -->
+
+    <section class="section">
+
+        <div class="container two-col">
+
+            <div>
+
+                <span class="section-tag"
+                      data-si="විහාරස්ථානය පිළිබඳ"
+                      data-en="About the Temple">
+                    විහාරස්ථානය පිළිබඳ
+                </span>
+
+                <h2
+                    data-si="අපේ පුණ්‍ය භූමිය"
+                    data-en="Our Sacred Place">
+                    අපේ පුණ්‍ය භූමිය
+                </h2>
+
+                <p
+                    data-si="ශ්‍රී සුධර්ම විහාරස්ථානය ප්‍රදේශයේ බෞද්ධ ජනතාවගේ ආගමික හා අධ්‍යාපනික අවශ්‍යතා සඳහා වැදගත් පුණ්‍ය භූමියකි. මෙහිදී බෝධි පූජා, පිරිත්, ධර්ම දේශනා, සිල් වැඩසටහන් සහ විවිධ ආගමික හා සමාජ සේවා වැඩසටහන් පැවැත්වේ."
+                    data-en="Sri Sudharma Temple is an important sacred place serving the religious and educational needs of the Buddhist community. Bodhi Puja, Pirith chanting, Dhamma sermons, Sil programmes and various religious and community activities are conducted here.">
+                    ශ්‍රී සුධර්ම විහාරස්ථානය ප්‍රදේශයේ බෞද්ධ ජනතාවගේ ආගමික හා අධ්‍යාපනික අවශ්‍යතා සඳහා වැදගත් පුණ්‍ය භූමියකි. මෙහිදී බෝධි පූජා, පිරිත්, ධර්ම දේශනා, සිල් වැඩසටහන් සහ විවිධ ආගමික හා සමාජ සේවා වැඩසටහන් පැවැත්වේ.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="card-icon">
+                    ☸
+                </div>
+
+                <h3
+                    data-si="ආගමික කටයුතු"
+                    data-en="Religious Activities">
+                    ආගමික කටයුතු
+                </h3>
+
+                <p
+                    data-si="බෝධි පූජා • සිල් වැඩසටහන් • පිරිත් • ධර්ම දේශනා • සමාජ සේවා"
+                    data-en="Bodhi Puja • Sil Programmes • Pirith • Dhamma Sermons • Community Service">
+                    බෝධි පූජා • සිල් වැඩසටහන් • පිරිත් • ධර්ම දේශනා • සමාජ සේවා
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TEMPLE DETAILS
+    ===================================================== -->
+
+    <section class="section alt">
+
+        <div class="container section-heading">
+
+            <span class="section-tag"
+                  data-si="වැදගත් තොරතුරු"
+                  data-en="Key Information">
+                වැදගත් තොරතුරු
+            </span>
+
+            <h2
+                data-si="විහාරස්ථානයේ විස්තර"
+                data-en="Temple Details">
+                විහාරස්ථානයේ විස්තර
+            </h2>
+
+        </div>
+
+
+        <div class="container cards-3">
+
+            <!-- ADDRESS -->
+
+            <article class="class-card">
+
+                <span>📍</span>
+
+                <h3
+                    data-si="ලිපිනය"
+                    data-en="Address">
+                    ලිපිනය
+                </h3>
+
+                <p
+                    data-si="ශ්‍රී සුධර්ම විහාරස්ථානය, මාවතගම, කුරුණෑගල, ශ්‍රී ලංකාව"
+                    data-en="Sri Sudharma Temple, Mawathgama, Kurunegala, Sri Lanka">
+                    ශ්‍රී සුධර්ම විහාරස්ථානය, මාවතගම, කුරුණෑගල, ශ්‍රී ලංකාව
+                </p>
+
+            </article>
+
+
+            <!-- CHIEF MONK -->
+
+            <article class="class-card">
+
+                <span>🙏</span>
+
+                <h3
+                    data-si="විහාරාධිපති"
+                    data-en="Chief Monk">
+                    විහාරාධිපති
+                </h3>
+
+                <p
+                    data-si="පූජ්‍ය විහාරාධිපති ස්වාමීන් වහන්සේ"
+                    data-en="The Venerable Chief Incumbent Monk">
+                    පූජ්‍ය විහාරාධිපති ස්වාමීන් වහන්සේ
+                </p>
+
+            </article>
+
+
+            <!-- OPENING HOURS -->
+
+            <article class="class-card">
+
+                <span>🕘</span>
+
+                <h3
+                    data-si="විවෘත වේලාවන්"
+                    data-en="Opening Hours">
+                    විවෘත වේලාවන්
+                </h3>
+
+                <p
+                    data-si="දිනපතා පෙ.ව. 5.30 – ප.ව. 8.00"
+                    data-en="Daily 5:30 AM – 8:00 PM">
+                    දිනපතා පෙ.ව. 5.30 – ප.ව. 8.00
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TEMPLE VIDEO
+    ===================================================== -->
+
+    <section class="section temple-video-section">
+
+        <div class="container section-heading">
+
+            <span class="section-tag"
+                  data-si="අපේ විහාරස්ථානය"
+                  data-en="Our Temple">
+                අපේ විහාරස්ථානය
+            </span>
+
+            <h2
+                data-si="අපේ විහාරස්ථානය"
+                data-en="Our Temple">
+                අපේ විහාරස්ථානය
+            </h2>
+
+            <p
+                data-si="විහාරස්ථානයේ සුන්දරත්වය සහ අපගේ ආගමික කටයුතු දැකගන්න."
+                data-en="Experience the beauty of our temple and our religious activities.">
+                විහාරස්ථානයේ සුන්දරත්වය සහ අපගේ ආගමික කටයුතු දැකගන්න.
+            </p>
+
+        </div>
+
+
+        <div class="container">
+
+            <div class="temple-video-wrapper">
+
+                <video
+                    id="templeVideo"
+                    class="temple-video"
+                    poster="assets/temple-video-poster.jpg"
+                    preload="metadata"
+                    playsinline>
+
+                    <source
+                        src="assets/temple-video.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support the video tag.
+
+                </video>
+
+
+                <div class="video-overlay"
+                     id="videoOverlay">
+
+                    <button
+                        class="video-play-button"
+                        id="videoPlayButton"
+                        onclick="toggleTempleVideo()"
+                        aria-label="Play Temple Video">
+
+                        ▶
+
+                    </button>
+
+                </div>
+
+
+                <div class="video-caption">
+
+                    <h3
+                        data-si="ශ්‍රී සුධර්ම විහාරස්ථානය"
+                        data-en="Sri Sudharma Temple">
+                        ශ්‍රී සුධර්ම විහාරස්ථානය
+                    </h3>
+
+                    <p
+                        data-si="මාවතගම • කුරුණෑගල • ශ්‍රී ලංකාව"
+                        data-en="Mawathgama • Kurunegala • Sri Lanka">
+                        මාවතගම • කුරුණෑගල • ශ්‍රී ලංකාව
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TEMPLE HISTORY
+    ===================================================== -->
+
+    <section class="section alt">
+
+        <div class="container section-heading">
+
+            <span class="section-tag"
+                  data-si="අපේ උරුමය"
+                  data-en="Our Heritage">
+                අපේ උරුමය
+            </span>
+
+            <h2
+                data-si="විහාරස්ථානයේ ඉතිහාසය"
+                data-en="History of Our Temple">
+                විහාරස්ථානයේ ඉතිහාසය
+            </h2>
+
+            <p
+                data-si="අතීතයේ සිට වර්තමානය දක්වා අපගේ විහාරස්ථානයේ ගමන් මඟ."
+                data-en="The journey of our temple from its beginnings to the present day.">
+                අතීතයේ සිට වර්තමානය දක්වා අපගේ විහාරස්ථානයේ ගමන් මඟ.
+            </p>
+
+        </div>
+
+
+        <div class="container temple-history">
+
+
+            <!-- HISTORY 01 -->
+
+            <div class="history-item">
+
+                <div class="history-dot"></div>
+
+                <div class="history-card">
+
+                    <div class="history-icon">
+                        🌱
+                    </div>
+
+                    <span class="history-year"
+                          data-si="ආරම්භය"
+                          data-en="Beginning">
+                        ආරම්භය
+                    </span>
+
+                    <h3
+                        data-si="විහාරස්ථානයේ ආරම්භය"
+                        data-en="Establishment of the Temple">
+                        විහාරස්ථානයේ ආරම්භය
+                    </h3>
+
+                    <p
+                        data-si="ශ්‍රී සුධර්ම විහාරස්ථානය ප්‍රදේශයේ බෞද්ධ ජනතාවගේ ආගමික හා අධ්‍යාපනික අවශ්‍යතා සඳහා ආරම්භ කරන ලද පුණ්‍ය භූමියකි. ආරම්භයේ සිටම ප්‍රදේශයේ ජනතාවගේ සහයෝගයෙන් විහාරස්ථානය ක්‍රමයෙන් සංවර්ධනය වී ඇත."
+                        data-en="Sri Sudharma Temple was established as a sacred place to serve the religious and educational needs of the Buddhist community. Since its beginning, the temple has gradually developed with the support of the local community.">
+                        ශ්‍රී සුධර්ම විහාරස්ථානය ප්‍රදේශයේ බෞද්ධ ජනතාවගේ ආගමික හා අධ්‍යාපනික අවශ්‍යතා සඳහා ආරම්භ කරන ලද පුණ්‍ය භූමියකි. ආරම්භයේ සිටම ප්‍රදේශයේ ජනතාවගේ සහයෝගයෙන් විහාරස්ථානය ක්‍රමයෙන් සංවර්ධනය වී ඇත.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HISTORY 02 -->
+
+            <div class="history-item">
+
+                <div class="history-dot"></div>
+
+                <div class="history-card">
+
+                    <div class="history-icon">
+                        🏗️
+                    </div>
+
+                    <span class="history-year"
+                          data-si="සංවර්ධනය"
+                          data-en="Development">
+                        සංවර්ධනය
+                    </span>
+
+                    <h3
+                        data-si="විහාරස්ථානයේ සංවර්ධනය"
+                        data-en="Temple Development">
+                        විහාරස්ථානයේ සංවර්ධනය
+                    </h3>
+
+                    <p
+                        data-si="කාලයත් සමඟ විහාර මන්දිරය, බෝධි පරිශ්‍රය, ධර්ම ශාලාව සහ දහම් පාසල් පහසුකම් සංවර්ධනය කර ඇත. ප්‍රදේශයේ දායක දායිකාවන්ගේ සහයෝගයෙන් විවිධ සංවර්ධන කටයුතු සිදුකර ඇත."
+                        data-en="Over the years, the temple shrine, Bodhi premises, Dhamma hall and Dhamma school facilities have been developed. Various development projects have been carried out with the support of devotees and the local community.">
+                        කාලයත් සමඟ විහාර මන්දිරය, බෝධි පරිශ්‍රය, ධර්ම ශාලාව සහ දහම් පාසල් පහසුකම් සංවර්ධනය කර ඇත. ප්‍රදේශයේ දායක දායිකාවන්ගේ සහයෝගයෙන් විවිධ සංවර්ධන කටයුතු සිදුකර ඇත.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HISTORY 03 -->
+
+            <div class="history-item">
+
+                <div class="history-dot"></div>
+
+                <div class="history-card">
+
+                    <div class="history-icon">
+                        🪔
+                    </div>
+
+                    <span class="history-year"
+                          data-si="විශේෂ සිදුවීම්"
+                          data-en="Special Events">
+                        විශේෂ සිදුවීම්
+                    </span>
+
+                    <h3
+                        data-si="ඓතිහාසික හා විශේෂ අවස්ථා"
+                        data-en="Historical & Special Events">
+                        ඓතිහාසික හා විශේෂ අවස්ථා
+                    </h3>
+
+                    <p
+                        data-si="වෙසක්, පොසොන් සහ ඇසළ වැනි පොහෝ දිනවල විශේෂ ආගමික වැඩසටහන්, බෝධි පූජා, පිරිත් දේශනා සහ දානමය වැඩසටහන් සංවිධානය කරනු ලැබේ."
+                        data-en="Special religious programmes, Bodhi Puja ceremonies, Pirith chanting and almsgiving programmes are organized on important Poya days such as Vesak, Poson and Esala.">
+                        වෙසක්, පොසොන් සහ ඇසළ වැනි පොහෝ දිනවල විශේෂ ආගමික වැඩසටහන්, බෝධි පූජා, පිරිත් දේශනා සහ දානමය වැඩසටහන් සංවිධානය කරනු ලැබේ.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HISTORY 04 -->
+
+            <div class="history-item">
+
+                <div class="history-dot"></div>
+
+                <div class="history-card">
+
+                    <div class="history-icon">
+                        📚
+                    </div>
+
+                    <span class="history-year"
+                          data-si="දහම් පාසල"
+                          data-en="Dhamma School">
+                        දහම් පාසල
+                    </span>
+
+                    <h3
+                        data-si="දහම් පාසලේ වර්ධනය"
+                        data-en="Growth of the Dhamma School">
+                        දහම් පාසලේ වර්ධනය
+                    </h3>
+
+                    <p
+                        data-si="ශ්‍රී සුචරිත දහම් පාසල මගින් දරු දැරියන්ට බුදු දහම, සදාචාරය සහ යහපත් ගුණධර්ම පිළිබඳ දැනුම ලබාදෙමින් ඔවුන්ගේ ආධ්‍යාත්මික හා සමාජීය සංවර්ධනය සඳහා කටයුතු කරයි."
+                        data-en="Sri Sucharitha Dhamma School provides children with knowledge of Buddhism, morality and good values while supporting their spiritual and social development.">
+                        ශ්‍රී සුචරිත දහම් පාසල මගින් දරු දැරියන්ට බුදු දහම, සදාචාරය සහ යහපත් ගුණධර්ම පිළිබඳ දැනුම ලබාදෙමින් ඔවුන්ගේ ආධ්‍යාත්මික හා සමාජීය සංවර්ධනය සඳහා කටයුතු කරයි.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HISTORY 05 -->
+
+            <div class="history-item">
+
+                <div class="history-dot"></div>
+
+                <div class="history-card">
+
+                    <div class="history-icon">
+                        ☸️
+                    </div>
+
+                    <span class="history-year"
+                          data-si="වර්තමානය"
+                          data-en="Present Day">
+                        වර්තමානය
+                    </span>
+
+                    <h3
+                        data-si="අද අපේ විහාරස්ථානය"
+                        data-en="Our Temple Today">
+                        අද අපේ විහාරස්ථානය
+                    </h3>
+
+                    <p
+                        data-si="වර්තමානයේ ශ්‍රී සුධර්ම විහාරස්ථානය ආගමික කටයුතු, දහම් පාසල් අධ්‍යාපනය, බෝධි පූජා, ධර්ම දේශනා සහ විවිධ සමාජ සේවා වැඩසටහන් සඳහා ප්‍රදේශයේ ජනතාවට වැදගත් මධ්‍යස්ථානයක් ලෙස කටයුතු කරයි."
+                        data-en="Today, Sri Sudharma Temple serves as an important centre for religious activities, Dhamma education, Bodhi Puja, Dhamma sermons and various community service programmes.">
+                        වර්තමානයේ ශ්‍රී සුධර්ම විහාරස්ථානය ආගමික කටයුතු, දහම් පාසල් අධ්‍යාපනය, බෝධි පූජා, ධර්ම දේශනා සහ විවිධ සමාජ සේවා වැඩසටහන් සඳහා ප්‍රදේශයේ ජනතාවට වැදගත් මධ්‍යස්ථානයක් ලෙස කටයුතු කරයි.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TEMPLE ACTIVITIES
+    ===================================================== -->
+
+    <section class="section">
+
+        <div class="container section-heading">
+
+            <span class="section-tag"
+                  data-si="අපගේ සේවාව"
+                  data-en="Our Services">
+                අපගේ සේවාව
+            </span>
+
+            <h2
+                data-si="විහාරස්ථානයේ ආගමික හා සමාජ සේවා"
+                data-en="Religious & Community Services">
+                විහාරස්ථානයේ ආගමික හා සමාජ සේවා
+            </h2>
+
+        </div>
+
+
+        <div class="container cards-3">
+
+            <!-- BODHI PUJA -->
+
+            <article class="class-card">
+
+                <span>☸️</span>
+
+                <h3
+                    data-si="බෝධි පූජා"
+                    data-en="Bodhi Puja">
+                    බෝධි පූජා
+                </h3>
+
+                <p
+                    data-si="සෑම සතියකම සහ විශේෂ පොහෝ දිනවල බෝධි පූජා සහ ආගමික වැඩසටහන් පැවැත්වේ."
+                    data-en="Bodhi Puja ceremonies and religious programmes are conducted weekly and on special Poya days.">
+                    සෑම සතියකම සහ විශේෂ පොහෝ දිනවල බෝධි පූජා සහ ආගමික වැඩසටහන් පැවැත්වේ.
+                </p>
+
+            </article>
+
+
+            <!-- DHAMMA SERMONS -->
+
+            <article class="class-card">
+
+                <span>📖</span>
+
+                <h3
+                    data-si="ධර්ම දේශනා"
+                    data-en="Dhamma Sermons">
+                    ධර්ම දේශනා
+                </h3>
+
+                <p
+                    data-si="බුදු දහමේ ඉගැන්වීම් සහ දෛනික ජීවිතයට වැදගත් ධර්ම කරුණු පිළිබඳ ධර්ම දේශනා පැවැත්වේ."
+                    data-en="Dhamma sermons are conducted on Buddhist teachings and important principles applicable to daily life.">
+                    බුදු දහමේ ඉගැන්වීම් සහ දෛනික ජීවිතයට වැදගත් ධර්ම කරුණු පිළිබඳ ධර්ම දේශනා පැවැත්වේ.
+                </p>
+
+            </article>
+
+
+            <!-- COMMUNITY SERVICE -->
+
+            <article class="class-card">
+
+                <span>🤝</span>
+
+                <h3
+                    data-si="සමාජ සේවා"
+                    data-en="Community Service">
+                    සමාජ සේවා
+                </h3>
+
+                <p
+                    data-si="ප්‍රදේශයේ ජනතාවගේ යහපත සඳහා දානමය වැඩසටහන්, උපකාරක වැඩසටහන් සහ විවිධ සමාජ සේවා ක්‍රියාත්මක කරනු ලැබේ."
+                    data-en="Almsgiving, assistance programmes and various community service activities are organized for the wellbeing of local residents.">
+                    ප්‍රදේශයේ ජනතාවගේ යහපත සඳහා දානමය වැඩසටහන්, උපකාරක වැඩසටහන් සහ විවිධ සමාජ සේවා ක්‍රියාත්මක කරනු ලැබේ.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         TEMPLE GALLERY
+    ===================================================== -->
+
+    <section class="section alt">
+
+        <div class="container section-heading">
+
+            <span class="section-tag"
+                  data-si="අපේ මතකයන්"
+                  data-en="Our Memories">
+                අපේ මතකයන්
+            </span>
+
+            <h2
+                data-si="විහාරස්ථාන ගැලරිය"
+                data-en="Temple Gallery">
+                විහාරස්ථාන ගැලරිය
+            </h2>
+
+            <p
+                data-si="විහාරස්ථානය හා දහම් පාසලේ විශේෂ අවස්ථා"
+                data-en="Special moments from our temple and Dhamma school">
+                විහාරස්ථානය හා දහම් පාසලේ විශේෂ අවස්ථා
+            </p>
+
+        </div>
+
+
+        <div class="container temple-gallery">
+
+
+            <!-- IMAGE 01 -->
+
+            <div class="gallery-item"
+                 onclick="openLightbox(0)">
+
+                <img src="assets/temple-1.jpg"
+                     alt="විහාර මන්දිරය">
+
+                <div class="gallery-view-icon">
+                    🔍
+                </div>
+
+                <div class="gallery-overlay">
+
+                    <h3
+                        data-si="විහාර මන්දිරය"
+                        data-en="Temple Shrine">
+                        විහාර මන්දිරය
+                    </h3>
+
+                    <span
+                        data-si="විහාරස්ථානය"
+                        data-en="Temple">
+                        විහාරස්ථානය
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IMAGE 02 -->
+
+            <div class="gallery-item"
+                 onclick="openLightbox(1)">
+
+                <img src="assets/temple-2.jpg"
+                     alt="බෝධීන් වහන්සේ">
+
+                <div class="gallery-view-icon">
+                    🔍
+                </div>
+
+                <div class="gallery-overlay">
+
+                    <h3
+                        data-si="බෝධීන් වහන්සේ"
+                        data-en="Sacred Bodhi Tree">
+                        බෝධීන් වහන්සේ
+                    </h3>
+
+                    <span
+                        data-si="පූජනීය බෝධි පරිශ්‍රය"
+                        data-en="Sacred Bodhi Area">
+                        පූජනීය බෝධි පරිශ්‍රය
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IMAGE 03 -->
+
+            <div class="gallery-item"
+                 onclick="openLightbox(2)">
+
+                <img src="assets/temple-3.jpg"
+                     alt="ධර්ම ශාලාව">
+
+                <div class="gallery-view-icon">
+                    🔍
+                </div>
+
+                <div class="gallery-overlay">
+
+                    <h3
+                        data-si="ධර්ම ශාලාව"
+                        data-en="Dhamma Hall">
+                        ධර්ම ශාලාව
+                    </h3>
+
+                    <span
+                        data-si="ධර්ම දේශනා සහ වැඩසටහන්"
+                        data-en="Dhamma sermons and programmes">
+                        ධර්ම දේශනා සහ වැඩසටහන්
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IMAGE 04 -->
+
+            <div class="gallery-item"
+                 onclick="openLightbox(3)">
+
+                <img src="assets/temple-4.jpg"
+                     alt="දහම් පාසල් පන්ති">
+
+                <div class="gallery-view-icon">
+                    🔍
+                </div>
+
+                <div class="gallery-overlay">
+
+                    <h3
+                        data-si="දහම් පාසල් පන්ති"
+                        data-en="Dhamma School Classes">
+                        දහම් පාසල් පන්ති
+                    </h3>
+
+                    <span
+                        data-si="සිසු දරු දැරියන්"
+                        data-en="Our Students">
+                        සිසු දරු දැරියන්
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IMAGE 05 -->
+
+            <div class="gallery-item"
+                 onclick="openLightbox(4)">
+
+                <img src="assets/temple-5.jpg"
+                     alt="විශේෂ උත්සවය">
+
+                <div class="gallery-view-icon">
+                    🔍
+                </div>
+
+                <div class="gallery-overlay">
+
+                    <h3
+                        data-si="විශේෂ උත්සව"
+                        data-en="Special Events">
+                        විශේෂ උත්සව
+                    </h3>
+
+                    <span
+                        data-si="ආගමික හා සංස්කෘතික වැඩසටහන්"
+                        data-en="Religious and cultural events">
+                        ආගමික හා සංස්කෘතික වැඩසටහන්
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IMAGE 06 -->
+
+            <div class="gallery-item"
+                 onclick="openLightbox(5)">
+
+                <img src="assets/temple-6.jpg"
+                     alt="විශේෂ වැඩසටහන">
+
+                <div class="gallery-view-icon">
+                    🔍
+                </div>
+
+                <div class="gallery-overlay">
+
+                    <h3
+                        data-si="විශේෂ වැඩසටහන්"
+                        data-en="Special Programmes">
+                        විශේෂ වැඩසටහන්
+                    </h3>
+
+                    <span
+                        data-si="දහම් පාසල් හා ප්‍රජා වැඩසටහන්"
+                        data-en="Dhamma school and community programmes">
+                        දහම් පාසල් හා ප්‍රජා වැඩසටහන්
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         LIGHTBOX
+    ===================================================== -->
+
+    <div class="lightbox"
+         id="lightbox"
+         onclick="closeLightbox(event)">
+
+        <button class="lightbox-close"
+                onclick="closeLightbox()"
+                aria-label="Close">
+            ×
+        </button>
+
+
+        <button class="lightbox-prev"
+                onclick="changeImage(-1); event.stopPropagation();"
+                aria-label="Previous">
+            ‹
+        </button>
+
+
+        <div class="lightbox-content"
+             onclick="event.stopPropagation();">
+
+            <img class="lightbox-image"
+                 id="lightboxImage"
+                 src=""
+                 alt="Temple Gallery">
+
+            <div class="lightbox-caption"
+                 id="lightboxCaption">
+            </div>
+
+        </div>
+
+
+        <button class="lightbox-next"
+                onclick="changeImage(1); event.stopPropagation();"
+                aria-label="Next">
+            ›
+        </button>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <div class="container footer-inner">
+
+            <div>
+
+                <strong>
+
+                    ☸
+
+                    <span
+                        data-si="ශ්‍රී සුචරිත විහාරස්ථානය"
+                        data-en="Sri Sucharitha Temple">
+                        ශ්‍රී සුචරිත විහාරස්ථානය
+                    </span>
+
+                </strong>
+
+
+                <p
+                    data-si="සාමය • ධර්මය • කරුණාව"
+                    data-en="Peace • Dhamma • Compassion">
+                    සාමය • ධර්මය • කරුණාව
+                </p>
+
+            </div>
+
+
+            <p>
+
+                © <span id="year"></span>
+
+                Sri Sucharitha Temple
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         MAIN JAVASCRIPT
+    ===================================================== -->
+
+    <script src="script.js"></script>
+
+
+
+    <!-- =====================================================
+         TEMPLE PAGE JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =====================================================
+           VIDEO
+        ===================================================== */
+
+        const templeVideo =
+            document.getElementById("templeVideo");
+
+        const videoPlayButton =
+            document.getElementById("videoPlayButton");
+
+
+        function toggleTempleVideo() {
+
+            if (templeVideo.paused) {
+
+                templeVideo.play();
+
+                videoPlayButton.classList.add("playing");
+
+            } else {
+
+                templeVideo.pause();
+
+                videoPlayButton.classList.remove("playing");
+
+            }
+
+        }
+
+
+        templeVideo.addEventListener("pause", function() {
+
+            videoPlayButton.classList.remove("playing");
+
+        });
+
+
+        templeVideo.addEventListener("play", function() {
+
+            videoPlayButton.classList.add("playing");
+
+        });
+
+
+        templeVideo.addEventListener("ended", function() {
+
+            videoPlayButton.classList.remove("playing");
+
+        });
+
+
+
+        /* =====================================================
+           GALLERY
+        ===================================================== */
+
+        const galleryImages = [
+
+            {
+                image: "assets/temple-1.jpg",
+                si: "විහාර මන්දිරය",
+                en: "Temple Shrine"
+            },
+
+            {
+                image: "assets/temple-2.jpg",
+                si: "බෝධීන් වහන්සේ",
+                en: "Sacred Bodhi Tree"
+            },
+
+            {
+                image: "assets/temple-3.jpg",
+                si: "ධර්ම ශාලාව",
+                en: "Dhamma Hall"
+            },
+
+            {
+                image: "assets/temple-4.jpg",
+                si: "දහම් පාසල් පන්ති",
+                en: "Dhamma School Classes"
+            },
+
+            {
+                image: "assets/temple-5.jpg",
+                si: "විශේෂ උත්සව",
+                en: "Special Events"
+            },
+
+            {
+                image: "assets/temple-6.jpg",
+                si: "විශේෂ වැඩසටහන්",
+                en: "Special Programmes"
+            }
+
+        ];
+
+
+        let currentImage = 0;
+
+
+        function openLightbox(index) {
+
+            currentImage = index;
+
+            const lightbox =
+                document.getElementById("lightbox");
+
+            lightbox.classList.add("active");
+
+            updateLightbox();
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function updateLightbox() {
+
+            const image =
+                document.getElementById("lightboxImage");
+
+            const caption =
+                document.getElementById("lightboxCaption");
+
+            const item =
+                galleryImages[currentImage];
+
+
+            image.src = item.image;
+
+
+            const language =
+                document.documentElement.lang;
+
+
+            if (language === "en") {
+
+                caption.textContent = item.en;
+
+            } else {
+
+                caption.textContent = item.si;
+
+            }
+
+        }
+
+
+        function closeLightbox(event) {
+
+            if (
+                event &&
+                event.target !==
+                document.getElementById("lightbox")
+            ) {
+
+                return;
+
+            }
+
+
+            document
+                .getElementById("lightbox")
+                .classList.remove("active");
+
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        function changeImage(direction) {
+
+            currentImage += direction;
+
+
+            if (currentImage < 0) {
+
+                currentImage =
+                    galleryImages.length - 1;
+
+            }
+
+
+            if (currentImage >= galleryImages.length) {
+
+                currentImage = 0;
+
+            }
+
+
+            updateLightbox();
+
+        }
+
+
+
+        /* =====================================================
+           KEYBOARD CONTROLS
+        ===================================================== */
+
+        document.addEventListener("keydown", function(event) {
+
+            const lightbox =
+                document.getElementById("lightbox");
+
+
+            if (!lightbox.classList.contains("active")) {
+                return;
+            }
+
+
+            if (event.key === "Escape") {
+
+                lightbox.classList.remove("active");
+
+                document.body.style.overflow = "";
+
+            }
+
+
+            if (event.key === "ArrowLeft") {
+
+                changeImage(-1);
+
+            }
+
+
+            if (event.key === "ArrowRight") {
+
+                changeImage(1);
+
+            }
+
+        });
+
+
+
+        /* =====================================================
+           ACTIVE NAVIGATION + FOOTER YEAR
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                const navLinks =
+                    document.querySelectorAll(
+                        ".nav-links a"
+                    );
+
+
+                navLinks.forEach(function(link) {
+
+                    if (
+                        link.getAttribute("href")
+                        === "temple.html"
+                    ) {
+
+                        link.classList.add("active");
+
+                    }
+
+                });
+
+
+                const year =
+                    document.getElementById("year");
+
+
+                if (year) {
+
+                    year.textContent =
+                        new Date().getFullYear();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+
+
+<script>
+window.addEventListener("load", function () {
+
+    const loader = document.getElementById("loader");
+
+    setTimeout(() => {
+        loader.classList.add("hide");
+    }, 1200);
+
+});
+</script>
+
+</body>
+
+</html>
