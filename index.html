@@ -1,255 +1,2003 @@
 <!DOCTYPE html>
 <html lang="si">
+
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ශ්‍රී සුචරිත දහම්පාසල - දහමින් යහපත් පරපුරක්">
-  <title>ශ්‍රී සුචරිත දහම්පාසල | Sri Sucharitha Dhamma School</title>
+
+  <meta name="description"
+        content="ශ්‍රී සුචරිත දහම් පාසල - දහමින් යහපත් පරපුරක්">
+
+  <title>ශ්‍රී සුචරිත දහම් පාසල | Sri Sucharitha Dhamma School</title>
+
+  <!-- =========================================
+       GOOGLE FONTS
+  ========================================== -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+  <!-- =========================================
+       MAIN CSS
+  ========================================== -->
+
   <link rel="stylesheet" href="style.css">
+
+
+  <!-- =========================================
+       NEW FEATURES CSS
+  ========================================== -->
+
+  <style>
+
+    /* =========================================
+       LANGUAGE TOGGLE
+    ========================================== */
+
+    .language-switch {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 30px;
+      background: rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .language-switch button {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 22px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .language-switch button.active {
+      background: #8b5e34;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .language-switch button:hover {
+      transform: translateY(-1px);
+    }
+
+
+    /* =========================================
+       DARK MODE BUTTON
+    ========================================== */
+
+    .theme-btn {
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background: rgba(0,0,0,0.07);
+      font-size: 19px;
+      transition: all 0.3s ease;
+    }
+
+    .theme-btn:hover {
+      transform: rotate(15deg) scale(1.08);
+    }
+
+
+    /* =========================================
+       ACHIEVEMENTS
+    ========================================== */
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .achievement-card {
+      padding: 32px 24px;
+      text-align: center;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: all 0.35s ease;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.14);
+    }
+
+    .achievement-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 32px;
+      background: rgba(139,94,52,0.1);
+    }
+
+    .achievement-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .achievement-number {
+      display: block;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+
+    /* =========================================
+       MAP SECTION
+    ========================================== */
+
+    .map-wrapper {
+      margin-top: 40px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 450px;
+      border: 0;
+      display: block;
+    }
+
+
+    .map-info {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+
+    /* =========================================
+       CONTACT CARDS
+    ========================================== */
+
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px;
+      border-radius: 15px;
+      background: rgba(139,94,52,0.06);
+      transition: all 0.3s ease;
+    }
+
+    .contact-box:hover {
+      transform: translateX(5px);
+      background: rgba(139,94,52,0.1);
+    }
+
+    .contact-box .contact-icon {
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #8b5e34;
+      color: white;
+      font-size: 20px;
+    }
+
+    .contact-box strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .contact-box a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      text-decoration: underline;
+    }
+
+
+    /* =========================================
+       SOCIAL BUTTONS
+    ========================================== */
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .facebook-btn {
+      background: #1877f2;
+      color: white;
+    }
+
+    .whatsapp-btn {
+      background: #25d366;
+      color: white;
+    }
+
+    .map-btn {
+      background: #8b5e34;
+      color: white;
+    }
+
+
+    /* =========================================
+       CONTACT FORM
+    ========================================== */
+
+    .contact-form {
+      padding: 30px;
+      border-radius: 22px;
+      background: white;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #8b5e34;
+      box-shadow: 0 0 0 3px rgba(139,94,52,0.1);
+    }
+
+
+    /* =========================================
+       DARK MODE
+    ========================================== */
+
+    body.dark-mode {
+      background: #121212;
+      color: #eeeeee;
+    }
+
+    body.dark-mode .section.alt,
+    body.dark-mode .quick-stats {
+      background: #181818;
+    }
+
+    body.dark-mode .section,
+    body.dark-mode .contact-section {
+      background: #121212;
+    }
+
+    body.dark-mode .info-card,
+    body.dark-mode .class-card,
+    body.dark-mode .person-card,
+    body.dark-mode .event,
+    body.dark-mode .achievement-card,
+    body.dark-mode .contact-form {
+      background: #1e1e1e;
+      color: #eeeeee;
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    body.dark-mode .contact-box {
+      background: rgba(255,255,255,0.06);
+    }
+
+    body.dark-mode .language-switch {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    body.dark-mode .theme-btn {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    body.dark-mode .contact-form input,
+    body.dark-mode .contact-form textarea {
+      background: #292929;
+      color: white;
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    body.dark-mode .contact-form input::placeholder,
+    body.dark-mode .contact-form textarea::placeholder {
+      color: #aaa;
+    }
+
+
+    /* =========================================
+       SMOOTH TRANSITION DARK MODE
+    ========================================== */
+
+    body,
+    section,
+    .info-card,
+    .class-card,
+    .person-card,
+    .event,
+    .achievement-card,
+    .contact-form,
+    .contact-box {
+      transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+
+    /* =========================================
+       SECTION REVEAL
+    ========================================== */
+
+    .achievement-card {
+      animation: achievementFade 0.7s ease both;
+    }
+
+    .achievement-card:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .achievement-card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .achievement-card:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .achievement-card:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes achievementFade {
+
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+
+    /* =========================================
+       MOBILE
+    ========================================== */
+
+    @media (max-width: 900px) {
+
+      .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-info-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+      .achievements-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-wrapper iframe {
+        height: 350px;
+      }
+
+      .language-switch button {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      .contact-form {
+        padding: 22px;
+      }
+
+    }
+
+  </style>
+
 </head>
+
+
 <body>
 
-<!-- ============ PREMIUM LOADING SCREEN ============ -->
-<div id="loader">
-    <!-- Floating Particles -->
-    <div class="particles">
-        <span>🪷🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-    </div>
 
-    <!-- Floating Lotus Petals -->
-    <div class="lotus-petals">
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-        <span>🪷</span>
-    </div>
-
-    <div class="loader-content">
-
-        <div class="logo-glow">
-            <img src="assets/logo.jpg"
-                 alt="Sri Sucharitha Dhamma School"
-                 class="loader-logo">
-        </div>
-
-        <div class="loader-spinner"></div>
-        <h2>ශ්‍රී සුචරිත දහම්පාසල</h2>
-        <p>Sri Sucharitha Dhamma School</p>
-        <div class="loading-text">
-            <span>Loading</span>
-            <span class="dots">....</span>
-        </div>
-
-    </div>
-
-</div>
-
+  <!-- =========================================
+       HEADER
+  ========================================== -->
 
   <header class="header">
+
     <nav class="nav container">
+
       <a class="brand" href="#home">
-        <img src="assets/logo.jpg" alt="Dhamma School Logo">
+
+        <img src="assets/logo.jpg"
+             alt="Dhamma School Logo">
+
         <div>
-          <strong data-si="ශ්‍රී සුචරිත දහම්පාසල" data-en="Sri Sucharitha Dhamma School">ශ්‍රී සුචරිත දහම්පාසල</strong>
-          <span data-si="මාවත්ගම" data-en="Mawathgama">මාවත්ගම</span>
+
+          <strong
+            data-si="ශ්‍රී සුචරිත දහම්පාසල"
+            data-en="Sri Sucharitha Dhamma School">
+            ශ්‍රී සුචරිත දහම්පාසල
+          </strong>
+
+          <span
+            data-si="මාවත්ගම"
+            data-en="Mawathgama">
+            මාවත්ගම
+          </span>
+
         </div>
+
       </a>
 
-      <button class="menu-btn" aria-label="Open menu">☰</button>
+
+      <button class="menu-btn"
+              aria-label="Open menu">
+        ☰
+      </button>
+
+
       <div class="nav-links">
-        <a href="#home" data-si="මුල් පිටුව" data-en="Home">මුල් පිටුව</a>
-        <a href="#about" data-si="අප ගැන" data-en="About Us">අප ගැන</a>
-        <a href="temple.html" data-si="විහාරස්ථානය" data-en="Temple">විහාරස්ථානය</a>
-        <a href="#classes" data-si="පන්ති" data-en="Classes">පන්ති</a>
-        <a href="#teachers" data-si="ගුරු මණ්ඩලය" data-en="Teachers">ගුරු මණ්ඩලය</a>
-        <a href="#events" data-si="වැඩසටහන්" data-en="Events">වැඩසටහන්</a>
-        <a href="#gallery" data-si="ගැලරිය" data-en="Gallery">ගැලරිය</a>
-        <a href="#contact" data-si="සම්බන්ධ වන්න" data-en="Contact">සම්බන්ධ වන්න</a>
-        <button class="lang-btn" id="langBtn">English</button>
+
+        <a href="#home"
+           data-si="මුල් පිටුව"
+           data-en="Home">
+          මුල් පිටුව
+        </a>
+
+        <a href="#about"
+           data-si="අප ගැන"
+           data-en="About Us">
+          අප ගැන
+        </a>
+
+        <a href="temple.html"
+           data-si="විහාරස්ථානය"
+           data-en="Temple">
+          විහාරස්ථානය
+        </a>
+
+        <a href="#classes"
+           data-si="පන්ති"
+           data-en="Classes">
+          පන්ති
+        </a>
+
+        <a href="#teachers"
+           data-si="ගුරු මණ්ඩලය"
+           data-en="Teachers">
+          ගුරු මණ්ඩලය
+        </a>
+
+        <a href="#events"
+           data-si="වැඩසටහන්"
+           data-en="Events">
+          වැඩසටහන්
+        </a>
+
+        <a href="#gallery"
+           data-si="ගැලරිය"
+           data-en="Gallery">
+          ගැලරිය
+        </a>
+
+        <a href="#achievements"
+           data-si="ජයග්‍රහණ"
+           data-en="Achievements">
+          ජයග්‍රහණ
+        </a>
+
+        <a href="#contact"
+           data-si="සම්බන්ධ වන්න"
+           data-en="Contact">
+          සම්බන්ධ වන්න
+        </a>
+
+
+        <!-- LANGUAGE -->
+
+        <div class="language-switch">
+
+          <button id="siBtn"
+                  class="active"
+                  onclick="setLanguage('si')">
+            සිංහල
+          </button>
+
+          <button id="enBtn"
+                  onclick="setLanguage('en')">
+            English
+          </button>
+
+        </div>
+
+
+        <!-- DARK MODE -->
+
+        <button class="theme-btn"
+                id="themeBtn"
+                onclick="toggleDarkMode()"
+                aria-label="Toggle dark mode">
+          🌙
+        </button>
+
       </div>
+
     </nav>
+
   </header>
 
+
+
   <main>
-    <section id="home" class="hero">
+
+
+    <!-- =========================================
+         HOME HERO
+    ========================================== -->
+
+    <section id="home"
+             class="hero">
+
       <div class="hero-overlay"></div>
+
       <div class="container hero-content">
-        <span class="eyebrow" data-si="බුදු දහම • අධ්‍යාපනය • සදාචාරය" data-en="Buddhist Values • Education • Character">බුදු දහම • අධ්‍යාපනය • සදාචාරය</span>
-        <h1 data-si="දහමින් යහපත් පරපුරක්" data-en="Building a Better Generation Through Dhamma">දහමින් යහපත් පරපුරක්</h1>
-        <p data-si="දරුවන්ගේ දැනුම, සදාචාරය සහ ආධ්‍යාත්මික වටිනාකම් වර්ධනය කරමින් යහපත් සමාජයක් ගොඩනැගීමට අප සමඟ එක්වන්න." data-en="Join us in nurturing children's knowledge, character and spiritual values to build a compassionate and responsible society.">දරුවන්ගේ දැනුම, සදාචාරය සහ ආධ්‍යාත්මික වටිනාකම් වර්ධනය කරමින් යහපත් සමාජයක් ගොඩනැගීමට අප සමඟ එක්වන්න.</p>
+
+        <span class="eyebrow"
+              data-si="බුදු දහම • අධ්‍යාපනය • සදාචාරය"
+              data-en="Buddhist Values • Education • Character">
+          බුදු දහම • අධ්‍යාපනය • සදාචාරය
+        </span>
+
+        <h1
+          data-si="දහමින් යහපත් පරපුරක්"
+          data-en="Building a Better Generation Through Dhamma">
+          දහමින් යහපත් පරපුරක්
+        </h1>
+
+        <p
+          data-si="දරුවන්ගේ දැනුම, සදාචාරය සහ ආධ්‍යාත්මික වටිනාකම් වර්ධනය කරමින් යහපත් සමාජයක් ගොඩනැගීමට අප සමඟ එක්වන්න."
+          data-en="Join us in nurturing children's knowledge, character and spiritual values to build a compassionate and responsible society.">
+          දරුවන්ගේ දැනුම, සදාචාරය සහ ආධ්‍යාත්මික වටිනාකම් වර්ධනය කරමින් යහපත් සමාජයක් ගොඩනැගීමට අප සමඟ එක්වන්න.
+        </p>
+
         <div class="hero-actions">
-          <a class="btn primary" href="#about" data-si="අප ගැන දැනගන්න" data-en="Learn About Us">අප ගැන දැනගන්න</a>
-          <a class="btn secondary" href="#contact" data-si="අප හා සම්බන්ධ වන්න" data-en="Contact Us">අප හා සම්බන්ධ වන්න</a>
+
+          <a class="btn primary"
+             href="#about"
+             data-si="අප ගැන දැනගන්න"
+             data-en="Learn About Us">
+            අප ගැන දැනගන්න
+          </a>
+
+          <a class="btn secondary"
+             href="#contact"
+             data-si="අප හා සම්බන්ධ වන්න"
+             data-en="Contact Us">
+            අප හා සම්බන්ධ වන්න
+          </a>
+
         </div>
+
       </div>
+
     </section>
 
-    <section id="intro-video" class="video-section">
+
+
+    <!-- =========================================
+         HOME VIDEO
+    ========================================== -->
+
+    <section id="intro-video"
+             class="video-section">
+
       <div class="container">
+
         <div class="section-heading">
-          <span class="section-tag" data-si="විශේෂ හැඳින්වීම" data-en="Featured Introduction">විශේෂ හැඳින්වීම</span>
-          <h2 data-si="අපේ දහම් පාසලට සාදරයෙන් පිළිගනිමු" data-en="Welcome to Our Dhamma School">අපේ දහම් පාසලට සාදරයෙන් පිළිගනිමු</h2>
-          <p data-si="අපගේ දහම් පාසල පිළිබඳ කෙටි හැඳින්වීමක්." data-en="A short introduction to our Dhamma School.">අපගේ දහම් පාසල පිළිබඳ කෙටි හැඳින්වීමක්.</p>
+
+          <span class="section-tag"
+                data-si="විශේෂ හැඳින්වීම"
+                data-en="Featured Introduction">
+            විශේෂ හැඳින්වීම
+          </span>
+
+          <h2
+            data-si="අපේ දහම් පාසලට සාදරයෙන් පිළිගනිමු"
+            data-en="Welcome to Our Dhamma School">
+            අපේ දහම් පාසලට සාදරයෙන් පිළිගනිමු
+          </h2>
+
+          <p
+            data-si="අපගේ දහම් පාසල පිළිබඳ කෙටි හැඳින්වීමක්."
+            data-en="A short introduction to our Dhamma School.">
+            අපගේ දහම් පාසල පිළිබඳ කෙටි හැඳින්වීමක්.
+          </p>
+
         </div>
+
+
         <div class="video-frame">
-          <video autoplay muted loop playsinline controls poster="assets/logo.jpg">
-            <source src="assets/sample-temple-video.mp4" type="video/mp4">
+
+          <video autoplay
+                 muted
+                 loop
+                 playsinline
+                 controls
+                 poster="assets/logo.jpg">
+
+            <source src="assets/sample-temple-video.mp4"
+                    type="video/mp4">
+
           </video>
-          <div class="video-note" data-si="මෙය sample video එකකි. පසුව ඔබගේ විහාරස්ථානයේ video එකෙන් replace කළ හැක." data-en="This is a sample video. You can replace it later with your temple video.">
+
+
+          <div class="video-note"
+               data-si="මෙය sample video එකකි. පසුව ඔබගේ විහාරස්ථානයේ video එකෙන් replace කළ හැක."
+               data-en="This is a sample video. You can replace it later with your temple video.">
+
             මෙය sample video එකකි. පසුව ඔබගේ විහාරස්ථානයේ video එකෙන් replace කළ හැක.
+
           </div>
+
         </div>
+
       </div>
+
     </section>
+
+
+
+    <!-- =========================================
+         QUICK STATS
+    ========================================== -->
 
     <section class="quick-stats">
+
       <div class="container stats-grid">
-        <div class="stat"><span>📚</span><strong>10+</strong><small data-si="ශ්‍රේණි" data-en="Grades">ශ්‍රේණි</small></div>
-        <div class="stat"><span>👨‍🏫</span><strong>20+</strong><small data-si="ගුරුභවතුන්" data-en="Teachers">ගුරුභවතුන්</small></div>
-        <div class="stat"><span>🎓</span><strong>250+</strong><small data-si="සිසුන්" data-en="Students">සිසුන්</small></div>
-        <div class="stat"><span>🌼</span><strong>25+</strong><small data-si="වසරක සේවය" data-en="Years of Service">වසරක සේවය</small></div>
+
+        <div class="stat">
+          <span>📚</span>
+          <strong>10+</strong>
+          <small data-si="ශ්‍රේණි"
+                 data-en="Grades">
+            ශ්‍රේණි
+          </small>
+        </div>
+
+        <div class="stat">
+          <span>👨‍🏫</span>
+          <strong>20+</strong>
+          <small data-si="ගුරුභවතුන්"
+                 data-en="Teachers">
+            ගුරුභවතුන්
+          </small>
+        </div>
+
+        <div class="stat">
+          <span>🎓</span>
+          <strong>250+</strong>
+          <small data-si="සිසුන්"
+                 data-en="Students">
+            සිසුන්
+          </small>
+        </div>
+
+        <div class="stat">
+          <span>🌼</span>
+          <strong>25+</strong>
+          <small data-si="වසරක සේවය"
+                 data-en="Years of Service">
+            වසරක සේවය
+          </small>
+        </div>
+
       </div>
+
     </section>
 
-    <section id="about" class="section">
+
+
+    <!-- =========================================
+         ABOUT
+    ========================================== -->
+
+    <section id="about"
+             class="section">
+
       <div class="container two-col">
+
         <div>
-          <span class="section-tag" data-si="අප ගැන" data-en="About Us">අප ගැන</span>
-          <h2 data-si="දරුවන්ගේ ජීවිතයට ධර්මයේ ආලෝකය" data-en="Bringing the Light of Dhamma to Young Lives">දරුවන්ගේ ජීවිතයට ධර්මයේ ආලෝකය</h2>
-          <p data-si="ශ්‍රී සුචරිත දහම්පාසල දරුවන්ට බුදු දහම, සදාචාරය, සංස්කෘතිය සහ යහපත් ජීවන වටිනාකම් පිළිබඳ දැනුම ලබාදෙන අධ්‍යාපනික හා ආධ්‍යාත්මික මධ්‍යස්ථානයකි." data-en="Sri Sudharma Dhamma School is an educational and spiritual centre dedicated to teaching children Buddhist principles, ethics, culture and positive values for life.">ශ්‍රී සුචරිත දහම්පාසල දරුවන්ට බුදු දහම, සදාචාරය, සංස්කෘතිය සහ යහපත් ජීවන වටිනාකම් පිළිබඳ දැනුම ලබාදෙන අධ්‍යාපනික හා ආධ්‍යාත්මික මධ්‍යස්ථානයකි.</p>
-          <p data-si="අපගේ අරමුණ වන්නේ දැනුමෙන් පමණක් නොව කරුණාව, විනය, ගෞරවය සහ වගකීමෙන් පිරි දරුවන් පිරිසක් සමාජයට දායාද කිරීමයි." data-en="Our goal is to nurture children who are not only knowledgeable, but also compassionate, disciplined, respectful and responsible members of society.">අපගේ අරමුණ වන්නේ දැනුමෙන් පමණක් නොව කරුණාව, විනය, ගෞරවය සහ වගකීමෙන් පිරි දරුවන් පිරිසක් සමාජයට දායාද කිරීමයි.</p>
+
+          <span class="section-tag"
+                data-si="අප ගැන"
+                data-en="About Us">
+            අප ගැන
+          </span>
+
+          <h2
+            data-si="දරුවන්ගේ ජීවිතයට ධර්මයේ ආලෝකය"
+            data-en="Bringing the Light of Dhamma to Young Lives">
+            දරුවන්ගේ ජීවිතයට ධර්මයේ ආලෝකය
+          </h2>
+
+          <p
+            data-si="ශ්‍රී සුචරිත දහම් පාසල දරුවන්ට බුදු දහම, සදාචාරය, සංස්කෘතිය සහ යහපත් ජීවන වටිනාකම් පිළිබඳ දැනුම ලබාදෙන අධ්‍යාපනික හා ආධ්‍යාත්මික මධ්‍යස්ථානයකි."
+            data-en="Sri Sudharma Dhamma School is an educational and spiritual centre dedicated to teaching children Buddhist principles, ethics, culture and positive values for life.">
+            ශ්‍රී සුචරිත දහම් පාසල දරුවන්ට බුදු දහම, සදාචාරය, සංස්කෘතිය සහ යහපත් ජීවන වටිනාකම් පිළිබඳ දැනුම ලබාදෙන අධ්‍යාපනික හා ආධ්‍යාත්මික මධ්‍යස්ථානයකි.
+          </p>
+
+          <p
+            data-si="අපගේ අරමුණ වන්නේ දැනුමෙන් පමණක් නොව කරුණාව, විනය, ගෞරවය සහ වගකීමෙන් පිරි දරුවන් පිරිසක් සමාජයට දායාද කිරීමයි."
+            data-en="Our goal is to nurture children who are not only knowledgeable, but also compassionate, disciplined, respectful and responsible members of society.">
+            අපගේ අරමුණ වන්නේ දැනුමෙන් පමණක් නොව කරුණාව, විනය, ගෞරවය සහ වගකීමෙන් පිරි දරුවන් පිරිසක් සමාජයට දායාද කිරීමයි.
+          </p>
+
         </div>
+
+
         <div class="info-card">
-          <div class="card-icon">☸</div>
-          <h3 data-si="අපගේ දැක්ම" data-en="Our Vision">අපගේ දැක්ම</h3>
-          <p data-si="බුදු දහමේ වටිනාකම් මත යහපත්, විනයගරුක හා වගකීම් සහිත පරපුරක් බිහිකිරීම." data-en="To build a compassionate, disciplined and responsible generation grounded in the values of the Buddha Dhamma.">බුදු දහමේ වටිනාකම් මත යහපත්, විනයගරුක හා වගකීම් සහිත පරපුරක් බිහිකිරීම.</p>
-          <hr>
-          <h3 data-si="අපගේ මෙහෙවර" data-en="Our Mission">අපගේ මෙහෙවර</h3>
-          <p data-si="ධර්ම අධ්‍යාපනය, සදාචාර පුහුණුව සහ සමාජ සේවා ක්‍රියාකාරකම් තුළින් දරුවන්ගේ සම්පූර්ණ පෞරුෂය වර්ධනය කිරීම." data-en="To develop children's character through Dhamma education, ethical practice and community service activities.">ධර්ම අධ්‍යාපනය, සදාචාර පුහුණුව සහ සමාජ සේවා ක්‍රියාකාරකම් තුළින් දරුවන්ගේ සම්පූර්ණ පෞරුෂය වර්ධනය කිරීම.</p>
-        </div>
-      </div>
-    </section>
 
-    <section id="classes" class="section alt">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-tag" data-si="අධ්‍යාපනය" data-en="Education">අධ්‍යාපනය</span>
-          <h2 data-si="අපගේ පන්ති" data-en="Our Classes">අපගේ පන්ති</h2>
-          <p data-si="වයසට සහ දැනුම් මට්ටමට ගැළපෙන ක්‍රමවත් ධර්ම අධ්‍යාපනය." data-en="Structured Dhamma education designed for different age groups and learning levels.">වයසට සහ දැනුම් මට්ටමට ගැළපෙන ක්‍රමවත් ධර්ම අධ්‍යාපනය.</p>
-        </div>
-        <div class="cards-3">
-          <article class="class-card"><span>01</span><h3 data-si="ප්‍රාථමික අංශය" data-en="Primary Section">ප්‍රාථමික අංශය</h3><p data-si="1 – 5 ශ්‍රේණි" data-en="Grades 1 – 5">1 – 5 ශ්‍රේණි</p></article>
-          <article class="class-card"><span>02</span><h3 data-si="ද්විතීයික අංශය" data-en="Secondary Section">ද්විතීයික අංශය</h3><p data-si="6 – 9 ශ්‍රේණි" data-en="Grades 6 – 9">6 – 9 ශ්‍රේණි</p></article>
-          <article class="class-card"><span>03</span><h3 data-si="ජ්‍යෙෂ්ඨ අංශය" data-en="Senior Section">ජ්‍යෙෂ්ඨ අංශය</h3><p data-si="10 – අවසන් ශ්‍රේණිය" data-en="Grades 10 – Final Grade">10 – අවසන් ශ්‍රේණිය</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="teachers" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-tag" data-si="අපගේ කණ්ඩායම" data-en="Our Team">අපගේ කණ්ඩායම</span>
-          <h2 data-si="ගුරු මණ්ඩලය" data-en="Teaching Staff">ගුරු මණ්ඩලය</h2>
-        </div>
-        <div class="cards-3">
-          <article class="person-card"><div class="avatar">👤</div><h3 data-si="ප්‍රධාන ආචාර්යතුමා" data-en="Principal / Head Teacher">ප්‍රධාන ආචාර්යතුමා</h3><p data-si="ප්‍රධාන ආචාර්ය" data-en="Head of Dhamma School">ප්‍රධාන ආචාර්ය</p></article>
-          <article class="person-card"><div class="avatar">👨‍🏫</div><h3 data-si="ජ්‍යෙෂ්ඨ ගුරුභවතා" data-en="Senior Dhamma Teacher">ජ්‍යෙෂ්ඨ ගුරුභවතා</h3><p data-si="ධර්ම අධ්‍යාපන අංශය" data-en="Dhamma Education">ධර්ම අධ්‍යාපන අංශය</p></article>
-          <article class="person-card"><div class="avatar">👩‍🏫</div><h3 data-si="ගුරුභවතිය" data-en="Dhamma Teacher">ගුරුභවතිය</h3><p data-si="ප්‍රාථමික අංශය" data-en="Primary Section">ප්‍රාථමික අංශය</p></article>
-        </div>
-        <p class="sample-note" data-si="* ඉහත නම් සහ තොරතුරු උදාහරණ සඳහා පමණි. ඔබට අවශ්‍ය විට සැබෑ විස්තර ඇතුළත් කළ හැක." data-en="* The names and details above are sample content. Replace them with the school's actual information.">* ඉහත නම් සහ තොරතුරු උදාහරණ සඳහා පමණි. ඔබට අවශ්‍ය විට සැබෑ විස්තර ඇතුළත් කළ හැක.</p>
-      </div>
-    </section>
-
-    <section id="events" class="section alt">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-tag" data-si="නවතම තොරතුරු" data-en="What's Happening">නවතම තොරතුරු</span>
-          <h2 data-si="වැඩසටහන් හා නිවේදන" data-en="Events & Announcements">වැඩසටහන් හා නිවේදන</h2>
-        </div>
-        <div class="events">
-          <article class="event"><div class="date"><b>01</b><span>JAN</span></div><div><h3 data-si="නව වසරේ පළමු දහම් පාසල් දිනය" data-en="First Dhamma School Day of the New Year">නව වසරේ පළමු දහම් පාසල් දිනය</h3><p data-si="දරුවන් සහ දෙමාපියන් සඳහා විශේෂ ආශීර්වාද වැඩසටහන." data-en="A special blessing programme for students and parents.">දරුවන් සහ දෙමාපියන් සඳහා විශේෂ ආශීර්වාද වැඩසටහන.</p></div></article>
-          <article class="event"><div class="date"><b>05</b><span>MAY</span></div><div><h3 data-si="වෙසක් වැඩසටහන් මාලාව" data-en="Vesak Programme Series">වෙසක් වැඩසටහන් මාලාව</h3><p data-si="සිල් සමාදන් වීම, බෝධි පූජා සහ සමාජ සේවා වැඩසටහන්." data-en="Observance of Sil, Bodhi Puja and community service activities.">සිල් සමාදන් වීම, බෝධි පූජා සහ සමාජ සේවා වැඩසටහන්.</p></div></article>
-          <article class="event"><div class="date"><b>15</b><span>JUN</span></div><div><h3 data-si="වාර්ෂික දහම් දැනුම තරඟය" data-en="Annual Dhamma Knowledge Competition">වාර්ෂික දහම් දැනුම තරඟය</h3><p data-si="සිසුන්ගේ දහම් දැනුම සහ නිර්මාණශීලීත්වය වර්ධනය කිරීම සඳහා." data-en="An event to encourage Dhamma knowledge and creativity among students.">සිසුන්ගේ දහම් දැනුම සහ නිර්මාණශීලීත්වය වර්ධනය කිරීම සඳහා.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="gallery" class="section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-tag" data-si="මතක සටහන්" data-en="Memories">මතක සටහන්</span>
-          <h2 data-si="ඡායාරූප ගැලරිය" data-en="Photo Gallery">ඡායාරූප ගැලරිය</h2>
-        </div>
-        <div class="gallery">
-          <div class="gallery-item">🌼<span data-si="බෝධි පූජා" data-en="Bodhi Puja">බෝධි පූජා</span></div>
-          <div class="gallery-item">🪷<span data-si="සිල් වැඩසටහන්" data-en="Sil Programmes">සිල් වැඩසටහන්</span></div>
-          <div class="gallery-item">📚<span data-si="දහම් අධ්‍යාපනය" data-en="Dhamma Education">දහම් අධ්‍යාපනය</span></div>
-          <div class="gallery-item">🎉<span data-si="විශේෂ වැඩසටහන්" data-en="Special Events">විශේෂ වැඩසටහන්</span></div>
-        </div>
-        <p class="sample-note" data-si="ඔබගේ සැබෑ ඡායාරූප මෙහි gallery images ලෙස එක් කරන්න." data-en="Replace these sample blocks with your school's actual gallery photos.">ඔබගේ සැබෑ ඡායාරූප මෙහි gallery images ලෙස එක් කරන්න.</p>
-      </div>
-    </section>
-
-    <section id="contact" class="section contact-section">
-      <div class="container two-col">
-        <div>
-          <span class="section-tag" data-si="සම්බන්ධ වන්න" data-en="Get In Touch">සම්බන්ධ වන්න</span>
-          <h2 data-si="අප හා සම්බන්ධ වන්න" data-en="Contact the Dhamma School">අප හා සම්බන්ධ වන්න</h2>
-          <p data-si="දහම් පාසල පිළිබඳ වැඩිදුර තොරතුරු, ඇතුළත් වීම සහ වැඩසටහන් පිළිබඳ විස්තර සඳහා අප අමතන්න." data-en="Contact us for information about admissions, programmes and the Dhamma School.">දහම් පාසල පිළිබඳ වැඩිදුර තොරතුරු, ඇතුළත් වීම සහ වැඩසටහන් පිළිබඳ විස්තර සඳහා අප අමතන්න.</p>
-          <div class="contact-list">
-            <div>📍 <span data-si="ශ්‍රී සුචරිත දහම්පාසල, මාවතගම, ශ්‍රී ලංකාව" data-en="Sri Sudharma Temple, Mawathagama, Sri Lanka">ශ්‍රී සුධර්ම විහාරස්ථානය, මාවතගම, ශ්‍රී ලංකාව</span></div>
-            <div>📞 <span>+94 77 123 4567</span></div>
-            <div>✉️ <span>info@sridhammaschool.lk</span></div>
-            <div>🕘 <span data-si="ඉරිදා පෙ.ව. 8.00 – ප.ව. 12.00" data-en="Sunday 8.00 AM – 12.00 PM">ඉරිදා පෙ.ව. 8.00 – ප.ව. 12.00</span></div>
+          <div class="card-icon">
+            ☸
           </div>
+
+          <h3
+            data-si="අපගේ දැක්ම"
+            data-en="Our Vision">
+            අපගේ දැක්ම
+          </h3>
+
+          <p
+            data-si="බුදු දහමේ වටිනාකම් මත යහපත්, විනයගරුක හා වගකීම් සහිත පරපුරක් බිහිකිරීම."
+            data-en="To build a compassionate, disciplined and responsible generation grounded in the values of the Buddha Dhamma.">
+            බුදු දහමේ වටිනාකම් මත යහපත්, විනයගරුක හා වගකීම් සහිත පරපුරක් බිහිකිරීම.
+          </p>
+
+          <hr>
+
+          <h3
+            data-si="අපගේ මෙහෙවර"
+            data-en="Our Mission">
+            අපගේ මෙහෙවර
+          </h3>
+
+          <p
+            data-si="ධර්ම අධ්‍යාපනය, සදාචාර පුහුණුව සහ සමාජ සේවා ක්‍රියාකාරකම් තුළින් දරුවන්ගේ සම්පූර්ණ පෞරුෂය වර්ධනය කිරීම."
+            data-en="To develop children's character through Dhamma education, ethical practice and community service activities.">
+            ධර්ම අධ්‍යාපනය, සදාචාර පුහුණුව සහ සමාජ සේවා ක්‍රියාකාරකම් තුළින් දරුවන්ගේ සම්පූර්ණ පෞරුෂය වර්ධනය කිරීම.
+          </p>
+
         </div>
-        <form class="contact-form" onsubmit="event.preventDefault(); alert(currentLang === 'si' ? 'ඔබගේ පණිවිඩය සාර්ථකව සටහන් විය. (Demo)' : 'Your message has been recorded. (Demo)');">
-          <input type="text" placeholder="නම / Name" required>
-          <input type="email" placeholder="Email" required>
-          <textarea rows="5" placeholder="පණිවිඩය / Message" required></textarea>
-          <button class="btn primary" type="submit" data-si="පණිවිඩය යවන්න" data-en="Send Message">පණිවිඩය යවන්න</button>
-        </form>
+
       </div>
+
     </section>
+
+
+
+    <!-- =========================================
+         CLASSES
+    ========================================== -->
+
+    <section id="classes"
+             class="section alt">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-tag"
+                data-si="අධ්‍යාපනය"
+                data-en="Education">
+            අධ්‍යාපනය
+          </span>
+
+          <h2
+            data-si="අපගේ පන්ති"
+            data-en="Our Classes">
+            අපගේ පන්ති
+          </h2>
+
+          <p
+            data-si="වයසට සහ දැනුම් මට්ටමට ගැළපෙන ක්‍රමවත් ධර්ම අධ්‍යාපනය."
+            data-en="Structured Dhamma education designed for different age groups and learning levels.">
+            වයසට සහ දැනුම් මට්ටමට ගැළපෙන ක්‍රමවත් ධර්ම අධ්‍යාපනය.
+          </p>
+
+        </div>
+
+
+        <div class="cards-3">
+
+          <article class="class-card">
+
+            <span>01</span>
+
+            <h3
+              data-si="ප්‍රාථමික අංශය"
+              data-en="Primary Section">
+              ප්‍රාථමික අංශය
+            </h3>
+
+            <p
+              data-si="1 – 5 ශ්‍රේණි"
+              data-en="Grades 1 – 5">
+              1 – 5 ශ්‍රේණි
+            </p>
+
+          </article>
+
+
+          <article class="class-card">
+
+            <span>02</span>
+
+            <h3
+              data-si="ද්විතීයික අංශය"
+              data-en="Secondary Section">
+              ද්විතීයික අංශය
+            </h3>
+
+            <p
+              data-si="6 – 9 ශ්‍රේණි"
+              data-en="Grades 6 – 9">
+              6 – 9 ශ්‍රේණි
+            </p>
+
+          </article>
+
+
+          <article class="class-card">
+
+            <span>03</span>
+
+            <h3
+              data-si="ජ්‍යෙෂ්ඨ අංශය"
+              data-en="Senior Section">
+              ජ්‍යෙෂ්ඨ අංශය
+            </h3>
+
+            <p
+              data-si="10 – අවසන් ශ්‍රේණිය"
+              data-en="Grades 10 – Final Grade">
+              10 – අවසන් ශ්‍රේණිය
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         TEACHERS
+    ========================================== -->
+
+    <section id="teachers"
+             class="section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-tag"
+                data-si="අපගේ කණ්ඩායම"
+                data-en="Our Team">
+            අපගේ කණ්ඩායම
+          </span>
+
+          <h2
+            data-si="ගුරු මණ්ඩලය"
+            data-en="Teaching Staff">
+            ගුරු මණ්ඩලය
+          </h2>
+
+        </div>
+
+
+        <div class="cards-3">
+
+          <article class="person-card">
+
+            <div class="avatar">
+              👤
+            </div>
+
+            <h3
+              data-si="ප්‍රධාන ආචාර්යතුමා"
+              data-en="Principal / Head Teacher">
+              ප්‍රධාන ආචාර්යතුමා
+            </h3>
+
+            <p
+              data-si="ප්‍රධාන ආචාර්ය"
+              data-en="Head of Dhamma School">
+              ප්‍රධාන ආචාර්ය
+            </p>
+
+          </article>
+
+
+          <article class="person-card">
+
+            <div class="avatar">
+              👨‍🏫
+            </div>
+
+            <h3
+              data-si="ජ්‍යෙෂ්ඨ ගුරුභවතා"
+              data-en="Senior Dhamma Teacher">
+              ජ්‍යෙෂ්ඨ ගුරුභවතා
+            </h3>
+
+            <p
+              data-si="ධර්ම අධ්‍යාපන අංශය"
+              data-en="Dhamma Education">
+              ධර්ම අධ්‍යාපන අංශය
+            </p>
+
+          </article>
+
+
+          <article class="person-card">
+
+            <div class="avatar">
+              👩‍🏫
+            </div>
+
+            <h3
+              data-si="ගුරුභවතිය"
+              data-en="Dhamma Teacher">
+              ගුරුභවතිය
+            </h3>
+
+            <p
+              data-si="ප්‍රාථමික අංශය"
+              data-en="Primary Section">
+              ප්‍රාථමික අංශය
+            </p>
+
+          </article>
+
+        </div>
+
+
+        <p class="sample-note"
+           data-si="* ඉහත නම් සහ තොරතුරු උදාහරණ සඳහා පමණි. සැබෑ විස්තර ඇතුළත් කළ හැක."
+           data-en="* The names and details above are sample content. Replace them with the school's actual information.">
+          * ඉහත නම් සහ තොරතුරු උදාහරණ සඳහා පමණි. සැබෑ විස්තර ඇතුළත් කළ හැක.
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         EVENTS
+    ========================================== -->
+
+    <section id="events"
+             class="section alt">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-tag"
+                data-si="නවතම තොරතුරු"
+                data-en="What's Happening">
+            නවතම තොරතුරු
+          </span>
+
+          <h2
+            data-si="වැඩසටහන් හා නිවේදන"
+            data-en="Events & Announcements">
+            වැඩසටහන් හා නිවේදන
+          </h2>
+
+        </div>
+
+
+        <div class="events">
+
+          <article class="event">
+
+            <div class="date">
+              <b>01</b>
+              <span>JAN</span>
+            </div>
+
+            <div>
+
+              <h3
+                data-si="නව වසරේ පළමු දහම් පාසල් දිනය"
+                data-en="First Dhamma School Day of the New Year">
+                නව වසරේ පළමු දහම් පාසල් දිනය
+              </h3>
+
+              <p
+                data-si="දරුවන් සහ දෙමාපියන් සඳහා විශේෂ ආශීර්වාද වැඩසටහන."
+                data-en="A special blessing programme for students and parents.">
+                දරුවන් සහ දෙමාපියන් සඳහා විශේෂ ආශීර්වාද වැඩසටහන.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="event">
+
+            <div class="date">
+              <b>05</b>
+              <span>MAY</span>
+            </div>
+
+            <div>
+
+              <h3
+                data-si="වෙසක් වැඩසටහන් මාලාව"
+                data-en="Vesak Programme Series">
+                වෙසක් වැඩසටහන් මාලාව
+              </h3>
+
+              <p
+                data-si="සිල් සමාදන් වීම, බෝධි පූජා සහ සමාජ සේවා වැඩසටහන්."
+                data-en="Observance of Sil, Bodhi Puja and community service activities.">
+                සිල් සමාදන් වීම, බෝධි පූජා සහ සමාජ සේවා වැඩසටහන්.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="event">
+
+            <div class="date">
+              <b>15</b>
+              <span>JUN</span>
+            </div>
+
+            <div>
+
+              <h3
+                data-si="වාර්ෂික දහම් දැනුම තරඟය"
+                data-en="Annual Dhamma Knowledge Competition">
+                වාර්ෂික දහම් දැනුම තරඟය
+              </h3>
+
+              <p
+                data-si="සිසුන්ගේ දහම් දැනුම සහ නිර්මාණශීලීත්වය වර්ධනය කිරීම සඳහා."
+                data-en="An event to encourage Dhamma knowledge and creativity among students.">
+                සිසුන්ගේ දහම් දැනුම සහ නිර්මාණශීලීත්වය වර්ධනය කිරීම සඳහා.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         GALLERY
+    ========================================== -->
+
+    <section id="gallery"
+             class="section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-tag"
+                data-si="මතක සටහන්"
+                data-en="Memories">
+            මතක සටහන්
+          </span>
+
+          <h2
+            data-si="ඡායාරූප ගැලරිය"
+            data-en="Photo Gallery">
+            ඡායාරූප ගැලරිය
+          </h2>
+
+        </div>
+
+
+        <div class="gallery">
+
+          <div class="gallery-item">
+            🌼
+            <span
+              data-si="බෝධි පූජා"
+              data-en="Bodhi Puja">
+              බෝධි පූජා
+            </span>
+          </div>
+
+          <div class="gallery-item">
+            🪷
+            <span
+              data-si="සිල් වැඩසටහන්"
+              data-en="Sil Programmes">
+              සිල් වැඩසටහන්
+            </span>
+          </div>
+
+          <div class="gallery-item">
+            📚
+            <span
+              data-si="දහම් අධ්‍යාපනය"
+              data-en="Dhamma Education">
+              දහම් අධ්‍යාපනය
+            </span>
+          </div>
+
+          <div class="gallery-item">
+            🎉
+            <span
+              data-si="විශේෂ වැඩසටහන්"
+              data-en="Special Events">
+              විශේෂ වැඩසටහන්
+            </span>
+          </div>
+
+        </div>
+
+
+        <p class="sample-note"
+           data-si="ඔබගේ සැබෑ ඡායාරූප මෙහි gallery images ලෙස එක් කරන්න."
+           data-en="Replace these sample blocks with your school's actual gallery photos.">
+          ඔබගේ සැබෑ ඡායාරූප මෙහි gallery images ලෙස එක් කරන්න.
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         ACHIEVEMENTS
+    ========================================== -->
+
+    <section id="achievements"
+             class="section alt">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-tag"
+                data-si="අපගේ ජයග්‍රහණ"
+                data-en="Our Achievements">
+            අපගේ ජයග්‍රහණ
+          </span>
+
+          <h2
+            data-si="සිසුන්ගේ ජයග්‍රහණ"
+            data-en="Student Achievements">
+            සිසුන්ගේ ජයග්‍රහණ
+          </h2>
+
+          <p
+            data-si="අපගේ සිසුන් විවිධ ක්ෂේත්‍රවල ලබාගත් ජයග්‍රහණ සහ ඇගයීම්."
+            data-en="Achievements and recognition earned by our students in various fields.">
+            අපගේ සිසුන් විවිධ ක්ෂේත්‍රවල ලබාගත් ජයග්‍රහණ සහ ඇගයීම්.
+          </p>
+
+        </div>
+
+
+        <div class="achievements-grid">
+
+
+          <!-- Competition -->
+
+          <article class="achievement-card">
+
+            <div class="achievement-icon">
+              🏆
+            </div>
+
+            <span class="achievement-number">
+              25+
+            </span>
+
+            <h3
+              data-si="තරඟ ජයග්‍රහණ"
+              data-en="Competition Wins">
+              තරඟ ජයග්‍රහණ
+            </h3>
+
+            <p
+              data-si="දහම් දැනුම, ගායනා, කථික සහ විවිධ තරඟ"
+              data-en="Dhamma knowledge, chanting, speech and other competitions">
+              දහම් දැනුම, ගායනා, කථික සහ විවිධ තරඟ
+            </p>
+
+          </article>
+
+
+          <!-- Scholarships -->
+
+          <article class="achievement-card">
+
+            <div class="achievement-icon">
+              🎓
+            </div>
+
+            <span class="achievement-number">
+              15+
+            </span>
+
+            <h3
+              data-si="ශිෂ්‍යත්ව"
+              data-en="Scholarships">
+              ශිෂ්‍යත්ව
+            </h3>
+
+            <p
+              data-si="විශිෂ්ට දක්ෂතා දැක්වූ සිසුන් සඳහා"
+              data-en="Scholarships awarded to outstanding students">
+              විශිෂ්ට දක්ෂතා දැක්වූ සිසුන් සඳහා
+            </p>
+
+          </article>
+
+
+          <!-- Certificates -->
+
+          <article class="achievement-card">
+
+            <div class="achievement-icon">
+              📜
+            </div>
+
+            <span class="achievement-number">
+              50+
+            </span>
+
+            <h3
+              data-si="සහතික"
+              data-en="Certificates">
+              සහතික
+            </h3>
+
+            <p
+              data-si="විවිධ අධ්‍යාපනික හා ආගමික වැඩසටහන්"
+              data-en="Educational and religious programmes">
+              විවිධ අධ්‍යාපනික හා ආගමික වැඩසටහන්
+            </p>
+
+          </article>
+
+
+          <!-- Special Awards -->
+
+          <article class="achievement-card">
+
+            <div class="achievement-icon">
+              🥇
+            </div>
+
+            <span class="achievement-number">
+              10+
+            </span>
+
+            <h3
+              data-si="විශේෂ සම්මාන"
+              data-en="Special Awards">
+              විශේෂ සම්මාන
+            </h3>
+
+            <p
+              data-si="විශේෂ දක්ෂතා සහ සේවය වෙනුවෙන්"
+              data-en="For outstanding performance and service">
+              විශේෂ දක්ෂතා සහ සේවය වෙනුවෙන්
+            </p>
+
+          </article>
+
+
+        </div>
+
+
+        <p class="sample-note"
+           data-si="* ඉහත සංඛ්‍යා උදාහරණ සඳහා පමණි. ඔබගේ දහම් පාසලේ සැබෑ ජයග්‍රහණ අනුව වෙනස් කරන්න."
+           data-en="* The numbers above are sample content. Replace them with your school's actual achievements.">
+
+          * ඉහත සංඛ්‍යා උදාහරණ සඳහා පමණි. ඔබගේ දහම් පාසලේ සැබෑ ජයග්‍රහණ අනුව වෙනස් කරන්න.
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         GOOGLE MAP
+    ========================================== -->
+
+    <section id="location"
+             class="section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="section-tag"
+                data-si="අපගේ ස්ථානය"
+                data-en="Our Location">
+            අපගේ ස්ථානය
+          </span>
+
+          <h2
+            data-si="විහාරස්ථානය සොයාගන්න"
+            data-en="Find Our Temple">
+            විහාරස්ථානය සොයාගන්න
+          </h2>
+
+          <p
+            data-si="මාවත්ගම ශ්‍රී සුධර්ම විහාරස්ථානය"
+            data-en="Sri Sudharma Temple, Mawathgama">
+            මාවත්ගම ශ්‍රී සුධර්ම විහාරස්ථානය
+          </p>
+
+        </div>
+
+
+        <div class="map-wrapper">
+
+          <!--
+            මේ Google Map එක sample search location එකකි.
+            පසුව exact Google Maps embed code එකෙන් replace කරන්න.
+          -->
+
+          <iframe
+            src="https://www.google.com/maps?q=Sri%20Sudharma%20Temple%20Mawathgama%20Sri%20Lanka&output=embed"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+
+        </div>
+
+
+        <div class="map-info">
+
+          <a class="social-btn map-btn"
+             href="https://www.google.com/maps/search/?api=1&query=Sri+Sudharma+Temple+Mawathgama+Sri+Lanka"
+             target="_blank">
+
+            📍
+
+            <span
+              data-si="Google Maps විවෘත කරන්න"
+              data-en="Open Google Maps">
+              Google Maps විවෘත කරන්න
+            </span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         CONTACT
+    ========================================== -->
+
+    <section id="contact"
+             class="section alt contact-section">
+
+      <div class="container two-col">
+
+
+        <!-- CONTACT INFORMATION -->
+
+        <div>
+
+          <span class="section-tag"
+                data-si="සම්බන්ධ වන්න"
+                data-en="Get In Touch">
+            සම්බන්ධ වන්න
+          </span>
+
+
+          <h2
+            data-si="අප හා සම්බන්ධ වන්න"
+            data-en="Contact Us">
+            අප හා සම්බන්ධ වන්න
+          </h2>
+
+
+          <p
+            data-si="දහම් පාසල පිළිබඳ වැඩිදුර තොරතුරු, ඇතුළත් වීම සහ වැඩසටහන් පිළිබඳ විස්තර සඳහා අප අමතන්න."
+            data-en="Contact us for information about admissions, programmes and the Dhamma School.">
+            දහම් පාසල පිළිබඳ වැඩිදුර තොරතුරු, ඇතුළත් වීම සහ වැඩසටහන් පිළිබඳ විස්තර සඳහා අප අමතන්න.
+          </p>
+
+
+          <div class="contact-info-grid">
+
+
+            <!-- PHONE -->
+
+            <div class="contact-box">
+
+              <div class="contact-icon">
+                📞
+              </div>
+
+              <div>
+
+                <strong
+                  data-si="දුරකථන"
+                  data-en="Phone">
+                  දුරකථන
+                </strong>
+
+                <a href="tel:+94771234567">
+                  +94 77 123 4567
+                </a>
+
+              </div>
+
+            </div>
+
+
+            <!-- WHATSAPP -->
+
+            <div class="contact-box">
+
+              <div class="contact-icon">
+                💬
+              </div>
+
+              <div>
+
+                <strong>
+                  WhatsApp
+                </strong>
+
+                <a href="https://wa.me/94771234567"
+                   target="_blank">
+                  +94 77 123 4567
+                </a>
+
+              </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="contact-box">
+
+              <div class="contact-icon">
+                ✉️
+              </div>
+
+              <div>
+
+                <strong>
+                  Email
+                </strong>
+
+                <a href="mailto:info@sridhammaschool.lk">
+                  info@sridhammaschool.lk
+                </a>
+
+              </div>
+
+            </div>
+
+
+            <!-- ADDRESS -->
+
+            <div class="contact-box">
+
+              <div class="contact-icon">
+                📍
+              </div>
+
+              <div>
+
+                <strong
+                  data-si="ලිපිනය"
+                  data-en="Address">
+                  ලිපිනය
+                </strong>
+
+                <span
+                  data-si="ශ්‍රී සුධර්ම විහාරස්ථානය, මාවතගම, ශ්‍රී ලංකාව"
+                  data-en="Sri Sudharma Temple, Mawathgama, Sri Lanka">
+                  ශ්‍රී සුධර්ම විහාරස්ථානය, මාවතගම, ශ්‍රී ලංකාව
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- SOCIAL LINKS -->
+
+          <div class="social-links">
+
+
+            <!-- WHATSAPP -->
+
+            <a class="social-btn whatsapp-btn"
+               href="https://wa.me/94771234567"
+               target="_blank">
+
+              💬 WhatsApp
+
+            </a>
+
+
+            <!-- FACEBOOK -->
+
+            <a class="social-btn facebook-btn"
+               href="https://www.facebook.com/"
+               target="_blank">
+
+              f Facebook
+
+            </a>
+
+
+            <!-- GOOGLE MAPS -->
+
+            <a class="social-btn map-btn"
+               href="https://www.google.com/maps/search/?api=1&query=Sri+Sudharma+Temple+Mawathgama+Sri+Lanka"
+               target="_blank">
+
+              📍
+
+              <span
+                data-si="Google Maps"
+                data-en="Google Maps">
+                Google Maps
+              </span>
+
+            </a>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- CONTACT FORM -->
+
+        <form class="contact-form"
+              onsubmit="submitContactForm(event)">
+
+          <h3
+            data-si="පණිවිඩයක් යවන්න"
+            data-en="Send Us a Message">
+            පණිවිඩයක් යවන්න
+          </h3>
+
+
+          <p
+            data-si="ඔබගේ විමසීම අප වෙත යොමු කරන්න."
+            data-en="Send your enquiry to us.">
+            ඔබගේ විමසීම අප වෙත යොමු කරන්න.
+          </p>
+
+
+          <input type="text"
+                 id="contactName"
+                 placeholder="නම / Name"
+                 required>
+
+
+          <input type="email"
+                 id="contactEmail"
+                 placeholder="Email"
+                 required>
+
+
+          <textarea
+            id="contactMessage"
+            rows="5"
+            placeholder="පණිවිඩය / Message"
+            required></textarea>
+
+
+          <button class="btn primary"
+                  type="submit"
+                  data-si="පණිවිඩය යවන්න"
+                  data-en="Send Message">
+            පණිවිඩය යවන්න
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
   </main>
 
+
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
   <footer>
+
     <div class="container footer-inner">
-      <div><strong>☸ <span data-si="ශ්‍රී සුචරිත දහම්පාසල" data-en="Sri Sucharitha Dhamma School">ශ්‍රී සුචරිත දහම්පාසල"</span></strong><p data-si="දහමින් යහපත් පරපුරක්" data-en="Building a Better Generation Through Dhamma">දහමින් යහපත් පරපුරක්</p></div>
-      <p>© <span id="year"></span>Sri Sucharitha Dhamma School.  All Rights Reserved.</p>
+
+      <div>
+
+        <strong>
+
+          ☸
+
+          <span
+            data-si="ශ්‍රී සුචරිත දහම්පාසල"
+            data-en="Sri Sucharitha Dhamma School">
+            ශ්‍රී සුචරිත දහම්පාසල
+          </span>
+
+        </strong>
+
+
+        <p
+          data-si="දහමින් යහපත් පරපුරක්"
+          data-en="Building a Better Generation Through Dhamma">
+          දහමින් යහපත් පරපුරක්
+        </p>
+
+      </div>
+
+
+      <p>
+
+        © <span id="year"></span>
+
+        Sri Sucharitha Dhamma School.
+        All Rights Reserved.
+
+      </p>
+
     </div>
+
   </footer>
 
+
+
+  <!-- =========================================
+       MAIN JAVASCRIPT
+  ========================================== -->
+
   <script src="script.js"></script>
+
+
+
+  <!-- =========================================
+       LANGUAGE + DARK MODE JAVASCRIPT
+  ========================================== -->
+
   <script>
-window.addEventListener("load", function () {
 
-    const loader = document.getElementById("loader");
+    /* =========================================
+       LANGUAGE
+    ========================================== */
 
-    setTimeout(() => {
-        loader.classList.add("hide");
-    }, 1200);
+    let currentLang =
+      localStorage.getItem("dhammaLanguage") || "si";
 
-});
-</script>
 
+    function setLanguage(language) {
+
+      currentLang = language;
+
+
+      document.documentElement.lang =
+        language;
+
+
+      /*
+        Change all elements containing
+        data-si and data-en
+      */
+
+      document
+        .querySelectorAll("[data-si][data-en]")
+        .forEach(function(element) {
+
+          element.textContent =
+            element.getAttribute(
+              "data-" + language
+            );
+
+        });
+
+
+      /*
+        Active language button
+      */
+
+      const siBtn =
+        document.getElementById("siBtn");
+
+      const enBtn =
+        document.getElementById("enBtn");
+
+
+      siBtn.classList.toggle(
+        "active",
+        language === "si"
+      );
+
+
+      enBtn.classList.toggle(
+        "active",
+        language === "en"
+      );
+
+
+      /*
+        Language button placeholders
+      */
+
+      const nameInput =
+        document.getElementById("contactName");
+
+      const messageInput =
+        document.getElementById("contactMessage");
+
+
+      if (nameInput) {
+
+        nameInput.placeholder =
+          language === "si"
+            ? "නම / Name"
+            : "Name";
+
+      }
+
+
+      if (messageInput) {
+
+        messageInput.placeholder =
+          language === "si"
+            ? "පණිවිඩය / Message"
+            : "Message";
+
+      }
+
+
+      /*
+        Save language
+      */
+
+      localStorage.setItem(
+        "dhammaLanguage",
+        language
+      );
+
+    }
+
+
+
+    /* =========================================
+       DARK MODE
+    ========================================== */
+
+    function toggleDarkMode() {
+
+      document.body.classList.toggle(
+        "dark-mode"
+      );
+
+
+      const isDark =
+        document.body.classList.contains(
+          "dark-mode"
+        );
+
+
+      const themeBtn =
+        document.getElementById("themeBtn");
+
+
+      themeBtn.textContent =
+        isDark ? "☀️" : "🌙";
+
+
+      localStorage.setItem(
+        "dhammaDarkMode",
+        isDark ? "dark" : "light"
+      );
+
+    }
+
+
+
+    /* =========================================
+       CONTACT FORM
+    ========================================== */
+
+    function submitContactForm(event) {
+
+      event.preventDefault();
+
+
+      if (currentLang === "si") {
+
+        alert(
+          "ඔබගේ පණිවිඩය සාර්ථකව සටහන් විය. (Demo)"
+        );
+
+      } else {
+
+        alert(
+          "Your message has been recorded. (Demo)"
+        );
+
+      }
+
+    }
+
+
+
+    /* =========================================
+       PAGE LOAD
+    ========================================== */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function() {
+
+
+        /*
+          Load saved language
+        */
+
+        setLanguage(
+          localStorage.getItem(
+            "dhammaLanguage"
+          ) || "si"
+        );
+
+
+        /*
+          Load saved dark mode
+        */
+
+        const savedTheme =
+          localStorage.getItem(
+            "dhammaDarkMode"
+          );
+
+
+        if (savedTheme === "dark") {
+
+          document.body.classList.add(
+            "dark-mode"
+          );
+
+          document.getElementById(
+            "themeBtn"
+          ).textContent = "☀️";
+
+        }
+
+
+        /*
+          Footer year
+        */
+
+        const year =
+          document.getElementById("year");
+
+
+        if (year) {
+
+          year.textContent =
+            new Date().getFullYear();
+
+        }
+
+      }
+    );
+
+
+  </script>
 
 
 </body>
+
 </html>
